@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobalSkill Bridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#006C49',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#10B981',
+            'light-on-primary-container': '#00422B',
+            'light-secondary': '#376850',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#B7EBCE',
+            'light-on-secondary-container': '#3C6C54',
+            'light-tertiary': '#A43A3A',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FC7C78',
+            'light-on-tertiary-container': '#711419',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F4FBF4',
+            'light-on-background': '#161D19',
+            'light-surface': '#F4FBF4',
+            'light-surface-dim': '#D4DCD5',
+            'light-surface-bright': '#F4FBF4',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#EEF6EE',
+            'light-surface-container': '#E8F0E9',
+            'light-surface-container-high': '#E3EAE3',
+            'light-surface-container-highest': '#DDE4DD',
+            'light-on-surface': '#161D19',
+            'light-surface-variant': '#D7E6DB',
+            'light-on-surface-variant': '#3C4A42',
+            'light-outline': '#6C7A71',
+            'light-outline-variant': '#BBCABF',
+            'light-inverse-surface': '#2B322D',
+            'light-inverse-on-surface': '#EBF3EB',
+            'light-inverse-primary': '#4EDEA3',
+            'dark-primary': '#4EDEA3',
+            'dark-on-primary': '#003824',
+            'dark-primary-container': '#10B981',
+            'dark-on-primary-container': '#00422B',
+            'dark-secondary': '#9ED2B5',
+            'dark-on-secondary': '#013824',
+            'dark-secondary-container': '#21523C',
+            'dark-on-secondary-container': '#91C4A8',
+            'dark-tertiary': '#FFB3AF',
+            'dark-on-tertiary': '#650911',
+            'dark-tertiary-container': '#FC7C78',
+            'dark-on-tertiary-container': '#711419',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#0E1511',
+            'dark-on-background': '#DDE4DD',
+            'dark-surface': '#0E1511',
+            'dark-surface-dim': '#0E1511',
+            'dark-surface-bright': '#343B36',
+            'dark-surface-container-lowest': '#09100C',
+            'dark-surface-container-low': '#161D19',
+            'dark-surface-container': '#1A211D',
+            'dark-surface-container-high': '#242C27',
+            'dark-surface-container-highest': '#2F3632',
+            'dark-on-surface': '#DDE4DD',
+            'dark-surface-variant': '#3C4A42',
+            'dark-on-surface-variant': '#BBCABF',
+            'dark-outline': '#86948A',
+            'dark-outline-variant': '#3C4A42',
+            'dark-inverse-surface': '#DDE4DD',
+            'dark-inverse-on-surface': '#2B322D',
+            'dark-inverse-primary': '#006C49',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Playfair Display"', 'sans-serif'],
+            'headline': ['"Playfair Display"', 'sans-serif'],
+            'title': ['"Raleway"', 'sans-serif'],
+            'body': ['"Raleway"', 'sans-serif'],
+            'label': ['"Raleway"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-xl': ['72px', { lineHeight: '78px', letterSpacing: '-1.5px', fontWeight: '700' }],
+            'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0.15px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 border-b border-dark-outline-variant bg-dark-surface">
+      <div
+        class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#"
+          class="inline-flex items-center gap-gutter-sm text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">public</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md">GlobalSkill Bridge</span>
+        </a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-md md:gap-gutter-xl">
+          <a href="#roles" data-design-text-token="label-lg"
+            class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Explore</a>
+          <a href="#learn" data-design-text-token="label-lg"
+            class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Learn</a>
+          <a href="#tracker" data-design-text-token="label-lg"
+            class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">Tracker</a>
+        </nav>
+      </div>
+    </header>
+
+    <main
+      class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-section">
+
+      <!-- Editorial Hero -->
+      <section class="rounded-xl border border-dark-outline-variant bg-dark-surface-container-low p-gutter-lg md:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span data-design-text-token="label-sm"
+              class="inline-flex items-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container px-gutter-md py-1.5 font-label text-label-sm uppercase text-dark-primary">
+              Built for Pakistani students
+            </span>
+            <h1 data-design-text-token="display-xl"
+              class="font-display text-display-xl-mobile md:text-display-xl text-dark-on-surface text-balance">
+              Go global.<br>Start from home.
+            </h1>
+            <p data-design-text-token="body-lg"
+              class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+              Find remote experience. Build your skills. Apply for free.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <a href="#roles" data-component-id="button-primary" data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary text-dark-on-primary px-gutter-xl py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-lg">Explore opportunities</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#tracker" data-component-id="button-secondary" data-component-type="button"
+                data-component-variant="secondary"
+                class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface px-gutter-lg py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span data-design-text-token="label-lg">Open tracker</span>
+              </a>
+            </div>
+          </div>
+
+          <aside
+            class="lg:col-span-5 rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary">Pilot
+                Overview</span>
+              <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">verified</span>
+            </div>
+            <div class="grid grid-cols-1 gap-gutter-md">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Focus
+                  disciplines</span>
+                <span data-design-text-token="title-lg"
+                  class="font-title text-title-lg text-dark-on-surface tabular-nums">8 fields</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span data-design-text-token="body-md"
+                  class="font-body text-body-md text-dark-on-surface-variant">Global directories</span>
+                <span data-design-text-token="title-lg"
+                  class="font-title text-title-lg text-dark-on-surface tabular-nums">4 platforms</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <span data-design-text-token="body-md"
+                  class="font-body text-body-md text-dark-on-surface-variant">Application cost</span>
+                <span data-design-text-token="title-lg"
+                  class="font-title text-title-lg text-dark-primary tabular-nums">100% free</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Find Your Field & Opportunity Platforms -->
+      <section id="roles" class="flex flex-col gap-gutter-xl">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-dark-outline-variant pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="display-lg"
+              class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+              Find your field
+            </h2>
+            <p data-design-text-token="body-md"
+              class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+              Filter remote-friendly disciplines to match your degree or self-taught strengths.
+            </p>
+          </div>
+          <div class="w-full md:w-80">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field"
+              data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="sr-only">Search fields</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-4 text-dark-on-surface-variant pointer-events-none"
+                  aria-hidden="true">search</span>
+                <input id="search" type="search" placeholder="Search AI, Python, biotech…" aria-label="Search fields"
+                  class="w-full rounded-full border border-dark-outline-variant bg-dark-surface-container-low pl-12 pr-gutter-lg py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="fields" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md"></div>
+
+        <div class="flex flex-col gap-gutter-lg pt-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg"
+              class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">
+              Explore opportunity platforms
+            </h2>
+            <p data-design-text-token="body-md"
+              class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+              External directories, not verified individual vacancies. Check eligibility and terms before applying.
+            </p>
+          </div>
+          <div id="sources" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+        </div>
+      </section>
+
+      <!-- Get Ready -->
+      <section id="learn" class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm border-b border-dark-outline-variant pb-gutter-lg">
+          <h2 data-design-text-token="display-lg"
+            class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+            Get ready
+          </h2>
+          <p data-design-text-token="body-md"
+            class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Sharpen your introduction, structure your CV, and send clear outreach to international teams.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="h-full flex flex-col justify-between gap-gutter-lg rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">English
+                  practice</h3>
+                <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">record_voice_over</span>
+              </header>
+              <p data-design-text-token="body-md"
+                class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Introduce yourself in 60 seconds. Explain one project and your contribution.
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-dark-outline-variant">
+              <a href="https://learnenglish.britishcouncil.org/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary">
+                <span data-design-text-token="label-lg">Free lessons</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="h-full flex flex-col justify-between gap-gutter-lg rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">CV checklist
+                </h3>
+                <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">description</span>
+              </header>
+              <p data-design-text-token="body-md"
+                class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Education · Skills · Projects · Experience · Contact
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-dark-outline-variant">
+              <a href="https://www.overleaf.com/latex/templates/tagged/cv" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary">
+                <span data-design-text-token="label-lg">CV templates</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="h-full flex flex-col justify-between gap-gutter-lg rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Outreach
+                  email</h3>
+                <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">mail</span>
+              </header>
+              <p id="email" data-design-text-token="body-md"
+                class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                Dear Team, I am a student interested in volunteering remotely. I can contribute my skills to your
+                projects. Are there any suitable openings?
+              </p>
+            </div>
+            <footer class="pt-gutter-md border-t border-dark-outline-variant">
+              <button id="copy" type="button" data-component-id="button-primary" data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+                <span data-design-text-token="label-lg">Copy email</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- My Applications Tracker -->
+      <section id="tracker" class="flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm border-b border-dark-outline-variant pb-gutter-lg">
+          <h2 data-design-text-token="display-lg"
+            class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance">
+            My applications
+          </h2>
+          <p data-design-text-token="body-md"
+            class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty">
+            Private to this browser. No CV uploads or server submissions in this pilot.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <form id="form"
+            class="lg:col-span-5 rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text"
+              class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Organisation
+                or role</span>
+              <input id="role" required maxlength="150" placeholder="e.g. UN Volunteers — Data Analyst"
+                class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-gutter-md py-3 font-body text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <label class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg"
+                class="font-label text-label-lg text-dark-on-surface">Status</span>
+              <select id="status"
+                class="w-full rounded-md border border-dark-outline-variant bg-dark-surface-container-low px-gutter-md py-3 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none transition-colors duration-state-change">
+                <option>Saved</option>
+                <option>Applied</option>
+                <option>Accepted</option>
+                <option>Completed</option>
+              </select>
+            </label>
+
+            <button type="submit" data-component-id="button-primary" data-component-type="button"
+              data-component-variant="primary"
+              class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary text-dark-on-primary px-gutter-xl py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+              <span data-design-text-token="label-lg">Save application</span>
+            </button>
+          </form>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div id="saved" class="flex flex-col gap-gutter-md"></div>
+            <div class="flex items-center justify-end">
+              <button id="clear" type="button" data-component-id="button-secondary" data-component-type="button"
+                data-component-variant="secondary"
+                class="inline-flex items-center justify-center gap-gutter-sm rounded-full border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface-variant px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-error hover:text-dark-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-error">
+                <span data-design-text-token="label-lg">Delete local data</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div
+        class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Independent student initiative · Free applications · No guaranteed certificates or jobs
+        </p>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-dark-primary">
+          GlobalSkill Bridge
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const fields = [
+      { name: 'AI & Machine Learning', icon: 'neurology' },
+      { name: 'Python & Software', icon: 'code' },
+      { name: 'Data & Power BI', icon: 'bar_chart' },
+      { name: 'Cybersecurity', icon: 'shield' },
+      { name: 'Biotechnology', icon: 'biotech' },
+      { name: 'Pharmacy', icon: 'medication' },
+      { name: 'Electrical Engineering', icon: 'bolt' },
+      { name: 'Business & BBA', icon: 'trending_up' }
+    ];
+
+    const sources = [
+      ['UN Volunteers', 'https://app.unv.org/', 'Global online volunteering assignments across research, translation, and technology.'],
+      ['Catchafire', 'https://www.catchafire.org/', 'Skills-based remote volunteer projects with vetted nonprofits worldwide.'],
+      ['Open source projects', 'https://github.com/topics/good-first-issue', 'Beginner-friendly software contributions to build a public engineering portfolio.'],
+      ['Humanitarian OpenStreetMap', 'https://www.hotosm.org/', 'Collaborative remote mapping supporting disaster response and community resilience.']
+    ];
+
+    const q = (id) => document.getElementById(id);
+
+    function draw() {
+      const container = q('fields');
+      const term = q('search').value.trim().toLowerCase();
+      container.replaceChildren();
+      const matched = fields.filter((x) => x.name.toLowerCase().includes(term));
+
+      if (!matched.length) {
+        const empty = document.createElement('div');
+        empty.className = 'sm:col-span-2 lg:col-span-4 rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-xl text-center';
+        const msg = document.createElement('p');
+        msg.className = 'font-body text-body-md text-dark-on-surface-variant';
+        msg.textContent = 'No matching fields found. Try another keyword.';
+        empty.append(msg);
+        container.append(empty);
+        return;
+      }
+
+      matched.forEach((x) => {
+        const a = document.createElement('article');
+        a.className = 'flex items-center gap-gutter-md rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:bg-dark-surface-container-high';
+        const ic = document.createElement('span');
+        ic.className = 'material-symbols-outlined text-dark-primary shrink-0';
+        ic.setAttribute('aria-hidden', 'true');
+        ic.textContent = x.icon;
+        const title = document.createElement('span');
+        title.className = 'font-title text-title-md text-dark-on-surface';
+        title.setAttribute('data-design-text-token', 'title-md');
+        title.textContent = x.name;
+        a.append(ic, title);
+        container.append(a);
+      });
+    }
+
+    q('search').oninput = draw;
+    draw();
+
+    sources.forEach(([n, u, desc]) => {
+      const a = document.createElement('a');
+      a.href = u;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('data-component-id', 'card-interactive');
+      a.setAttribute('data-component-type', 'card');
+      a.setAttribute('data-component-variant', 'interactive');
+      a.className = 'group h-full flex flex-col justify-between gap-gutter-md rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-xl transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:bg-dark-surface-container-high';
+
+      const header = document.createElement('header');
+      header.className = 'flex items-center justify-between gap-gutter-md';
+      const h = document.createElement('h3');
+      h.className = 'font-title text-title-lg text-dark-on-surface group-hover:text-dark-primary transition-colors duration-state-change';
+      h.setAttribute('data-design-text-token', 'title-lg');
+      h.textContent = n;
+      const ic = document.createElement('span');
+      ic.className = 'material-symbols-outlined text-dark-primary shrink-0';
+      ic.setAttribute('aria-hidden', 'true');
+      ic.textContent = 'arrow_outward';
+      header.append(h, ic);
+
+      const p = document.createElement('p');
+      p.className = 'font-body text-body-md text-dark-on-surface-variant text-pretty';
+      p.setAttribute('data-design-text-token', 'body-md');
+      p.textContent = desc;
+
+      a.append(header, p);
+      q('sources').append(a);
+    });
+
+    let data = [];
+    try {
+      data = JSON.parse(localStorage.getItem('gsb-apps') || '[]');
+    } catch (e) {
+      data = [];
+    }
+
+    function save() {
+      try {
+        localStorage.setItem('gsb-apps', JSON.stringify(data));
+      } catch (e) { }
+
+      const list = q('saved');
+      list.replaceChildren();
+
+      if (!data.length) {
+        const empty = document.createElement('div');
+        empty.className = 'rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-xs';
+        const title = document.createElement('p');
+        title.className = 'font-title text-title-md text-dark-on-surface';
+        title.textContent = 'No applications saved yet';
+        const hint = document.createElement('p');
+        hint.className = 'font-body text-body-md text-dark-on-surface-variant';
+        hint.textContent = 'Add an organisation or role on the left to track your progress locally.';
+        empty.append(title, hint);
+        list.append(empty);
+        return;
+      }
+
+      data.forEach((x, i) => {
+        const a = document.createElement('article');
+        a.className = 'rounded-lg border border-dark-outline-variant bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+
+        const roleWrap = document.createElement('div');
+        roleWrap.className = 'flex flex-col gap-gutter-xs min-w-0';
+        const roleTitle = document.createElement('span');
+        roleTitle.className = 'font-title text-title-md text-dark-on-surface';
+        roleTitle.textContent = x.role;
+        roleWrap.append(roleTitle);
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-gutter-sm shrink-0';
+
+        const s = document.createElement('select');
+        s.className = 'rounded-full border border-dark-outline-variant bg-dark-surface-container-low px-gutter-md py-2 font-label text-label-lg text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none';
+        ['Saved', 'Applied', 'Accepted', 'Completed'].forEach((v) => s.add(new Option(v, v)));
+        s.value = x.status;
+        s.onchange = () => {
+          x.status = s.value;
+          save();
+        };
+
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'inline-flex items-center justify-center rounded-full border border-dark-outline-variant bg-dark-surface-container-high px-gutter-md py-2 font-label text-label-lg text-dark-on-surface-variant transition-colors duration-state-change hover:border-dark-error hover:text-dark-error';
+        b.textContent = 'Remove';
+        b.onclick = () => {
+          data.splice(i, 1);
+          save();
+        };
+
+        controls.append(s, b);
+        a.append(roleWrap, controls);
+        list.append(a);
+      });
+    }
+
+    q('form').onsubmit = (e) => {
+      e.preventDefault();
+      data.push({ role: q('role').value.trim(), status: q('status').value });
+      save();
+      e.target.reset();
+    };
+
+    q('clear').onclick = () => {
+      data = [];
+      save();
+      try {
+        localStorage.removeItem('gsb-apps');
+      } catch (e) { }
+    };
+
+    q('copy').onclick = async () => {
+      const btnLabel = q('copy').querySelector('[data-design-text-token]');
+      try {
+        await navigator.clipboard.writeText(q('email').textContent.trim());
+        if (btnLabel) btnLabel.textContent = 'Copied';
+      } catch (e) {
+        if (btnLabel) btnLabel.textContent = 'Select text to copy';
+      }
+    };
+
+    save();
+  </script>
+
+
+</body>
+
+</html>
